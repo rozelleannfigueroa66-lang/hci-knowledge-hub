@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCI Digital Knowledge Hub &amp; Interactive Showcase</title>
+<meta name="description" content="An interactive educational website about Human-Computer Interaction: foundations, Nielsen's heuristics, and emerging trends.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="HCI Knowledge Hub, home">HCI&nbsp;Hub</a>
+    <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#concepts">Core Concepts</a></li>
+        <li><a href="#heuristics">Heuristics</a></li>
+        <li><a href="#trends">Emerging Trends</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#about">Team &amp; References</a></li>
+      </ul>
+    </nav>
+    <button id="themeBtn" class="theme-btn" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HOME -->
+<section id="home" class="hero" aria-labelledby="h-home">
+  <div class="wrap">
+    <p class="eyebrow">CIT 213 · Human-Computer Interaction II</p>
+    <h1 id="h-home">HCI Digital Knowledge Hub &amp; Interactive Showcase</h1>
+    <p class="lead">Human-Computer Interaction (HCI) is the study and design of how people use computers, and how computers can be made to fit people. This site teaches it, and tries to follow the rules it teaches.</p>
+    <p><a class="btn" href="#concepts">Start learning</a> <a class="btn ghost" href="#quiz">Test yourself</a></p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="h-what">
+  <h2 id="h-what">What is HCI and why does it matter?</h2>
+  <div class="grid3">
+    <article class="card">
+      <h3>The idea</h3>
+      <p>HCI sits between computer science, psychology, design and ergonomics. Its goal is systems that are <strong>useful</strong>, <strong>usable</strong> and <strong>pleasant</strong> for real people (Preece, Rogers, &amp; Sharp, 2019).</p>
+    </article>
+    <article class="card">
+      <h3>Why it matters</h3>
+      <p>Poor interfaces cause errors, wasted time, exclusion and frustration. Good ones make banking, health care, learning and government services reachable by more people, including people with disabilities.</p>
+    </article>
+    <article class="card">
+      <h3>Who uses it</h3>
+      <p>UX designers, front-end developers, researchers, product teams, and any developer who wants fewer support tickets and happier users.</p>
+    </article>
+  </div>
+
+  <h3>How HCI evolved</h3>
+  <p class="muted">Select a milestone to read more.</p>
+  <div id="timeline" class="timeline" role="tablist" aria-label="HCI timeline"></div>
+  <div id="timelinePanel" class="panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+</section>
+
+<!-- 2. CORE CONCEPTS -->
+<section id="concepts" class="alt" aria-labelledby="h-concepts">
+  <div class="wrap">
+    <h2 id="h-concepts">Core Concepts &amp; Foundations</h2>
+    <p>Everything starts with how people think a system works. Donald Norman calls this the <strong>mental model</strong>. The designer has a <em>design model</em>, the user builds a <em>user's model</em>, and the interface (the <em>system image</em>) is the only way the two meet (Norman, 2013).</p>
+
+    <h3>Norman's Action Cycle (interactive)</h3>
+    <p class="muted">Select a stage. The cycle has two halves: the <strong>Gulf of Execution</strong> (what the user does) and the <strong>Gulf of Evaluation</strong> (what the user understands).</p>
+    <ol id="cycle" class="cycle" aria-label="Seven stages of action"></ol>
+    <div id="cyclePanel" class="panel" tabindex="0" aria-live="polite"></div>
+
+    <h3>Affordances, signifiers, feedback</h3>
+    <div class="grid3">
+      <article class="card"><h4>Affordance</h4><p>What an object <em>allows</em> a person to do. A button affords pressing; a slider affords dragging.</p></article>
+      <article class="card"><h4>Signifier</h4><p>The visible clue that shows where and how to act: a label, an underline, a raised shadow, a handle icon.</p></article>
+      <article class="card"><h4>Feedback</h4><p>The system's immediate, visible reply to an action, such as a pressed state, a spinner or a confirmation message.</p></article>
+    </div>
+
+    <h3>Try it: signifiers and feedback</h3>
+    <div class="grid2">
+      <div class="demo">
+        <p class="tag bad">Weak signifier</p>
+        <div class="fake-link" tabindex="-1">Download report</div>
+        <p class="small">Plain text. Nothing says it can be clicked.</p>
+      </div>
+      <div class="demo">
+        <p class="tag good">Clear signifier + feedback</p>
+        <button id="fbBtn" class="btn">Download report</button>
+        <p id="fbOut" class="small" role="status">Press the button to see feedback.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. HEURISTICS -->
+<section id="heuristics" class="wrap" aria-labelledby="h-heur">
+  <h2 id="h-heur">Usability Heuristics &amp; Evaluation Methods</h2>
+  <p>Jakob Nielsen's 10 usability heuristics are broad rules of thumb used in <strong>heuristic evaluation</strong>, where several evaluators inspect an interface and list the problems they find (Nielsen, 1994).</p>
+  <div class="heur-layout">
+    <div id="heurList" class="heur-list" role="tablist" aria-label="Nielsen's 10 heuristics" aria-orientation="vertical"></div>
+    <div id="heurPanel" class="panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+  </div>
+
+  <h3>Try it: error prevention and recovery</h3>
+  <div class="grid2">
+    <form class="demo" id="badForm" novalidate>
+      <p class="tag bad">Don't: vague error after submit</p>
+      <label for="badEmail">Email</label>
+      <input id="badEmail" type="text" autocomplete="off">
+      <button class="btn" type="submit">Sign up</button>
+      <p id="badMsg" class="small" role="status"></p>
+    </form>
+    <form class="demo" id="goodForm" novalidate>
+      <p class="tag good">Do: helpful guidance as you type</p>
+      <label for="goodEmail">Email</label>
+      <input id="goodEmail" type="email" autocomplete="email" aria-describedby="goodMsg" placeholder="name@example.com">
+      <button class="btn" type="submit">Sign up</button>
+      <p id="goodMsg" class="small" role="status">Use the format name@example.com.</p>
+    </form>
+  </div>
+
+  <h3>Evaluation methods at a glance</h3>
+  <div class="table-wrap">
+  <table>
+    <caption class="sr">Comparison of common usability evaluation methods</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">Who</th><th scope="col">Best for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Heuristic evaluation</th><td>Experts</td><td>Fast, low-cost early review of an interface</td></tr>
+      <tr><th scope="row">Usability testing</th><td>Real users</td><td>Seeing where people actually struggle</td></tr>
+      <tr><th scope="row">Cognitive walkthrough</th><td>Experts</td><td>Learnability for first-time users</td></tr>
+      <tr><th scope="row">Questionnaires (e.g., SUS)</th><td>Real users</td><td>Measuring perceived usability after use</td></tr>
+      <tr><th scope="row">Analytics / A/B testing</th><td>Live traffic</td><td>Finding where users drop off at scale</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 4. TRENDS -->
+<section id="trends" class="alt" aria-labelledby="h-trends">
+  <div class="wrap">
+    <h2 id="h-trends">Emerging Trends &amp; Advanced HCI</h2>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Emerging trends"></div>
+    <div id="tabPanel" class="panel" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="wrap" aria-labelledby="h-quiz">
+  <h2 id="h-quiz">Check your understanding</h2>
+  <form id="quizForm"></form>
+  <p><button id="quizBtn" class="btn" type="button">Check answers</button> <button id="quizReset" class="btn ghost" type="button">Reset</button></p>
+  <p id="quizOut" class="result" role="status"></p>
+</section>
+
+<!-- 5. ABOUT -->
+<section id="about" class="alt" aria-labelledby="h-about">
+  <div class="wrap">
+    <h2 id="h-about">About the Team / References</h2>
+    <h3>Team Members</h3>
+    <p><strong>Instructor:</strong> Sir Lester Dela Cruz, CIT 213 Human Computer Interaction II, Section 3-B.</p>
+    <ul class="team-grid">
+      <li class="card">
+        <h4>Rozelle Ann Figueroa</h4>
+        <p>Project Lead &amp; Front-End Developer</p>
+      </li>
+      <li class="card">
+        <h4>Jaira Delideli</h4>
+        <p>Content Writer</p>
+      </li>
+      <li class="card">
+        <h4>Rhoane Alice Traza</h4>
+        <p>UI/UX Designer</p>
+      </li>
+      <li class="card">
+        <h4>Je Ann Sumagaysay</h4>
+        <p>Researcher</p>
+      </li>
+      <li class="card">
+        <h4>Joanna Marie Patingo</h4>
+        <p>Content Writer</p>
+      </li>
+      <li class="card">
+        <h4>JB Grace Vila</h4>
+        <p>Quality Tester</p>
+      </li>
+      <li class="card">
+        <h4>Danica Pacifico</h4>
+        <p>Documentation &amp; References</p>
+      </li>
+    </ul>
+    <article class="card">
+      <h3>How this site applies HCI</h3>
+      <ul>
+        <li>Skip link, semantic landmarks and full keyboard use</li>
+        <li>Visible focus and WCAG-level color contrast</li>
+        <li>Light and dark themes that remember your choice</li>
+        <li>Responsive layout from phone to desktop</li>
+        <li>Immediate feedback on every interactive element</li>
+        <li>Consistent navigation and plain language</li>
+      </ul>
+    </article>
+    <h3>References</h3>
+    <ul class="refs">
+      <li>Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., Suh, J., Iqbal, S., Bennett, P. N., Inkpen, K., Teevan, J., Kikin-Gil, R., &amp; Horvitz, E. (2019). Guidelines for human-AI interaction. In <em>Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems</em> (Paper 3). ACM.</li>
+      <li>Card, S. K., Moran, T. P., &amp; Newell, A. (1983). <em>The psychology of human-computer interaction</em>. Lawrence Erlbaum Associates.</li>
+      <li>Fitts, P. M. (1954). The information capacity of the human motor system in controlling the amplitude of movement. <em>Journal of Experimental Psychology, 47</em>(6), 381–391.</li>
+      <li>Hutchins, E. L., Hollan, J. D., &amp; Norman, D. A. (1985). Direct manipulation interfaces. <em>Human–Computer Interaction, 1</em>(4), 311–338.</li>
+      <li>Nielsen, J. (1994). Enhancing the explanatory power of usability heuristics. In <em>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</em> (pp. 152–158). ACM.</li>
+      <li>Nielsen Norman Group. (n.d.). <em>10 usability heuristics for user interface design</em>. https://www.nngroup.com/articles/ten-usability-heuristics/</li>
+      <li>Norman, D. A. (2013). <em>The design of everyday things</em> (Rev. and expanded ed.). Basic Books.</li>
+      <li>Preece, J., Rogers, Y., &amp; Sharp, H. (2019). <em>Interaction design: Beyond human-computer interaction</em> (5th ed.). Wiley.</li>
+      <li>Shneiderman, B. (1983). Direct manipulation: A step beyond programming languages. <em>Computer, 16</em>(8), 57–69.</li>
+      <li>Weiser, M. (1991). The computer for the 21st century. <em>Scientific American, 265</em>(3), 94–104.</li>
+      <li>World Wide Web Consortium. (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. https://www.w3.org/TR/WCAG22/</li>
+    </ul>
+    <h3>Documentation</h3>
+    <p>Source code and setup notes are in the project's <code>README.md</code>. The site uses only HTML, CSS and JavaScript, with no external libraries.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Rozelle Ann Figueroa · CIT 213 HCI II Final Project</p>
+    <p><a href="#home">Back to top</a></p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
